@@ -91,51 +91,149 @@
     .badge { position: relative; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.06); color: var(--txt-main); box-shadow: var(--hi); white-space: nowrap; }
 
     #left-panel, #right-panel { transition: opacity .35s ease, transform .35s ease; }
-    body:not(.game-open) #right-panel { opacity: 0; transform: translateX(14px); }
-    body:not(.game-open) #right-panel * { pointer-events: none !important; }
+    body:not(.game-open):not(.admin-open) #right-panel { opacity: 0; transform: translateX(14px); }
+    body:not(.game-open):not(.admin-open) #right-panel * { pointer-events: none !important; }
     body:not(.game-open) #section-game { display: none; }
-    body.game-open #launcher { display: none; }
+    body:not(.admin-open) #section-admin { display: none; }
+    body.game-open #launcher, body.admin-open #launcher { display: none; }
+    body.admin-open #section-admin { animation: abrir .35s ease both; }
     body.game-open #section-game { animation: abrir .35s ease both; }
     @keyframes abrir { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
 
-    /* cartão inicial */
+    /* cartão inicial (login + JOGAR) */
     #launcher {
-      width: 380px; padding: 22px 22px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; pointer-events: auto;
+      width: 340px; height: 590px; padding: 26px 22px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; pointer-events: auto;
       animation: abrir .35s ease both;
     }
-    #la-faces { position: relative; height: 92px; width: 300px; }
-    #la-faces img { position: absolute; top: 0; width: 84px; height: 84px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); animation: flutua 3s ease-in-out infinite; }
+    #la-faces { position: relative; height: 96px; width: 280px; flex-shrink: 0; }
+    #la-faces img { position: absolute; top: 0; width: 80px; height: 80px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); animation: flutua 3s ease-in-out infinite; }
     @keyframes flutua { 0%,100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-7px) rotate(calc(var(--r) * -1)); } }
     #launcher h2 { margin: 0; font-size: 34px; font-weight: 900; letter-spacing: .01em; }
-    #launcher p { margin: -4px 0 4px; font-size: 15px; font-weight: 600; color: var(--txt-soft); }
-    #btn-play {
-      width: 100%; height: 64px; border-radius: 16px; border: 0; display: flex; align-items: center; justify-content: center; gap: 12px;
-      font-size: 26px; font-weight: 900; letter-spacing: .1em; color: #0b0b10; background: var(--prism);
+    #launcher > p { margin: -6px 0 6px; font-size: 14px; font-weight: 600; color: var(--txt-soft); }
+    #la-login, #la-user { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .la-field {
+      width: 100%; height: 50px; border-radius: 14px; display: flex; align-items: center; gap: 10px; padding: 0 14px;
+      background: rgba(255,255,255,.07); border: 1px solid var(--line-hi); box-shadow: var(--hi); transition: border-color .15s, box-shadow .15s;
+    }
+    .la-field:focus-within { border-color: rgba(255,255,255,.75); box-shadow: 0 0 14px rgba(180,160,255,.4); }
+    .la-field svg { width: 20px; height: 20px; color: var(--txt-muted); flex-shrink: 0; }
+    .la-field > span { font-size: 15px; font-weight: 700; color: var(--txt-muted); margin-right: auto; }
+    #in-nome { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; -webkit-appearance: none; appearance: none; }
+    #in-nome::placeholder { color: var(--txt-ph); opacity: 1; }
+    .pin { display: flex; gap: 7px; }
+    .pin input {
+      width: 36px; height: 38px; padding: 0; border-radius: 10px; text-align: center; border: 1px solid var(--line-hi); outline: 0;
+      background: rgba(0,0,0,.45); color: var(--gold-txt); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 20px; font-weight: 800;
+      -webkit-appearance: none; appearance: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .pin input:focus { border-color: rgba(255,255,255,.8); box-shadow: 0 0 10px rgba(180,160,255,.5); }
+    .play-btn {
+      width: 100%; height: 62px; border-radius: 16px; border: 0; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px;
+      font-family: inherit; font-size: 26px; font-weight: 900; letter-spacing: .1em; color: #0b0b10; background: var(--prism);
       box-shadow: 0 4px 0 rgba(0,0,0,.45), 0 0 26px rgba(190,160,255,.5), inset 0 1px 0 rgba(255,255,255,.7);
       transition: transform .15s, filter .15s, box-shadow .2s; animation: pulsa 2s ease-in-out infinite;
     }
-    #btn-play svg { width: 26px; height: 26px; }
-    #btn-play:hover { filter: brightness(1.08) saturate(1.15); }
-    #btn-play:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.45), 0 0 18px rgba(190,160,255,.5); }
+    .play-btn svg { width: 26px; height: 26px; }
+    .play-btn:hover { filter: brightness(1.08) saturate(1.15); }
+    .play-btn:active { transform: translateY(3px); }
+    .play-btn:disabled { filter: grayscale(.8) brightness(.7); cursor: default; animation: none; }
     @keyframes pulsa { 0%,100% { box-shadow: 0 4px 0 rgba(0,0,0,.45), 0 0 18px rgba(190,160,255,.4), inset 0 1px 0 rgba(255,255,255,.7); } 50% { box-shadow: 0 4px 0 rgba(0,0,0,.45), 0 0 34px rgba(190,160,255,.75), inset 0 1px 0 rgba(255,255,255,.7); } }
+    .la-hint { font-size: 12px; font-weight: 600; color: var(--txt-muted); line-height: 1.35; }
+    .la-hello {
+      width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; text-align: left;
+      background: rgba(255,255,255,.06); border: 1px solid var(--line-hi); box-shadow: var(--hi);
+    }
+    .la-hello .av { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--prism); color: #0b0b10; font-size: 22px; font-weight: 900; overflow: hidden; }
+    .la-hello .av img { width: 100%; height: 100%; object-fit: contain; background: #0c0c10; }
+    .la-hello div { display: flex; flex-direction: column; min-width: 0; }
+    .la-hello span { font-size: 14px; font-weight: 600; color: var(--txt-soft); }
+    .la-hello b { font-size: 20px; font-weight: 800; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .la-hello small { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--gold-txt); }
+    .la-hello small svg { width: 14px; height: 14px; }
+    .la-sair { background: none; border: 0; padding: 4px; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--txt-muted); text-decoration: underline; text-underline-offset: 3px; }
+    .la-sair:hover { color: #fff; }
+    #la-msg { min-height: 20px; font-size: 13.5px; font-weight: 700; color: var(--txt-soft); line-height: 1.35; }
+    #la-msg.err { color: #ff8fa3; }
+    #la-msg.ok { color: #7af5c8; }
+    #la-foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .admin-link { background: none; border: 0; padding: 2px 8px; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: lowercase; color: rgba(255,255,255,.28); transition: color .2s; }
+    .admin-link:hover { color: rgba(255,255,255,.8); }
     #la-record { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--txt-muted); }
     #la-record svg { width: 18px; height: 18px; }
     #la-record b { color: var(--gold-txt); }
 
+    /* ---------- painel admin ---------- */
+    #section-admin { width: 340px; height: 590px; display: flex; flex-direction: column; pointer-events: auto; }
+    #section-admin .panel-head { padding: 14px 18px; }
+    #section-admin .panel-head h2 { font-size: 20px; }
+    #section-admin .panel-head h2 svg { width: 24px; height: 24px; color: #fff; }
+    .adm-body { flex: 1; min-height: 0; padding: 12px 14px; display: flex; flex-direction: column; }
+    #adm-login { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding-bottom: 30px; }
+    #adm-login > svg { width: 54px; height: 54px; color: #fff; filter: drop-shadow(0 0 10px rgba(190,160,255,.6)); }
+    #adm-login h3 { margin: 0; font-size: 22px; font-weight: 900; }
+    #adm-login p { margin: -6px 0 4px; font-size: 13px; color: var(--txt-muted); font-weight: 600; }
+    #adm-senha, #adm-busca, .adm-in { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; -webkit-appearance: none; appearance: none; }
+    #adm-senha::placeholder, #adm-busca::placeholder, .adm-in::placeholder { color: var(--txt-ph); opacity: 1; }
+    #adm-dash { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+    .adm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .adm-stats div { border-radius: 11px; padding: 7px 4px 6px; text-align: center; background: rgba(255,255,255,.05); border: 1px solid var(--line); box-shadow: var(--hi); }
+    .adm-stats b { display: block; font-size: 19px; font-weight: 900; line-height: 1.05; color: #fff; }
+    .adm-stats small { display: block; font-size: 9.5px; font-weight: 700; color: var(--txt-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .adm-busca { height: 40px; border-radius: 12px; }
+    #adm-lista { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 3px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.22) transparent; }
+    #adm-lista::-webkit-scrollbar { width: 5px; }
+    #adm-lista::-webkit-scrollbar-thumb { background: rgba(255,255,255,.22); border-radius: 10px; }
+    .adm-row { flex-shrink: 0; border-radius: 12px; padding: 7px 7px 7px 8px; background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015)); border: 1px solid var(--line); }
+    .adm-top { display: flex; align-items: center; gap: 8px; }
+    .adm-row .av { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(255,255,255,.08); font-weight: 900; color: #fff; }
+    .adm-row .av img { width: 100%; height: 100%; object-fit: contain; }
+    .adm-info { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+    .adm-info b { font-size: 14px; font-weight: 800; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .adm-info small { font-size: 10.5px; font-weight: 600; color: var(--txt-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .adm-info small em { font-style: normal; color: var(--gold-txt); font-weight: 800; }
+    .tag-lock { display: inline-block; margin-left: 0; padding: 1px 6px; border-radius: 6px; font-size: 9px; font-weight: 800; color: #fff; background: #c0263f; vertical-align: 2px; }
+    .adm-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .adm-ic {
+      width: 28px; height: 28px; padding: 0; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.07); border: 1px solid var(--line-hi); color: #fff; font-size: 10px; font-weight: 900; transition: filter .15s, background .15s;
+    }
+    .adm-ic svg { width: 14px; height: 14px; }
+    .adm-ic:hover { filter: brightness(1.4); }
+    .adm-ic.danger { color: #ff8fa3; }
+    .adm-ic.confirm, .adm-danger.confirm { background: #e11d48 !important; border-color: #ff8fa3 !important; color: #fff !important; animation: brilhoAlerta .8s ease-in-out infinite; }
+    .adm-ic.confirm { width: auto; padding: 0 7px; }
+    @keyframes brilhoAlerta { 0%,100% { box-shadow: 0 0 0 rgba(225,29,72,0); } 50% { box-shadow: 0 0 14px rgba(255,80,120,.85); } }
+    .adm-edit { display: flex; gap: 6px; margin-top: 7px; }
+    .adm-edit .la-field { height: 36px; border-radius: 10px; padding: 0 10px; }
+    .adm-edit .la-field svg { width: 15px; height: 15px; }
+    .adm-edit .adm-in { font-size: 14px; }
+    .adm-ok { height: 36px; padding: 0 12px; border-radius: 10px; border: 0; font-family: inherit; font-size: 13px; font-weight: 800; color: #0b0b10; background: linear-gradient(180deg, #fff, #cfd0d8); }
+    .adm-cancel { height: 36px; padding: 0 10px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(255,255,255,.07); border: 1px solid var(--line-hi); }
+    .adm-acoes { display: flex; gap: 6px; }
+    .adm-danger, .adm-ghost {
+      flex: 1; height: 40px; border-radius: 12px; font-family: inherit; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: filter .15s;
+    }
+    .adm-danger svg, .adm-ghost svg { width: 16px; height: 16px; }
+    .adm-danger { background: rgba(225,29,72,.18); border: 1px solid rgba(255,120,150,.55); color: #ffb3c1; }
+    .adm-ghost { background: rgba(255,255,255,.07); border: 1px solid var(--line-hi); color: #fff; }
+    .adm-danger:hover, .adm-ghost:hover { filter: brightness(1.3); }
+    #adm-trocar { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+    #adm-trocar .la-field { height: 38px; border-radius: 10px; }
+    #adm-trocar .row { display: flex; gap: 6px; }
+    #adm-msg, #adm-login-msg { min-height: 18px; font-size: 12.5px; font-weight: 700; color: var(--txt-soft); text-align: center; }
+    #adm-msg.ok, #adm-login-msg.ok { color: #7af5c8; }
+    #adm-msg.err, #adm-login-msg.err { color: #ff8fa3; }
+    .adm-vazio { margin: auto; color: var(--txt-muted); font-size: 13px; font-weight: 600; text-align: center; padding: 20px; }
+
     /* fechar, nome, aviso */
     .head-right { display: flex; align-items: center; gap: 8px; }
-    #btn-close { width: 32px; height: 32px; border-radius: 10px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.07); border: 1px solid var(--line-hi); color: #fff; transition: filter .15s, transform .15s; }
-    #btn-close svg { width: 16px; height: 16px; }
-    #btn-close:hover { filter: brightness(1.4); background: rgba(255,90,120,.25); }
+    #btn-close, .x-btn { width: 32px; height: 32px; border-radius: 10px; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.07); border: 1px solid var(--line-hi); color: #fff; transition: filter .15s, transform .15s; }
+    #btn-close svg, .x-btn svg { width: 16px; height: 16px; }
+    #btn-close:hover, .x-btn:hover { filter: brightness(1.4); background: rgba(255,90,120,.25); }
     #btn-close:active { transform: scale(.94); }
-    #nome-box { width: 100%; height: 42px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: rgba(255,255,255,.07); border: 1px solid var(--line-hi); box-shadow: var(--hi); }
-    #nome-box:focus-within { border-color: rgba(255,255,255,.7); box-shadow: 0 0 12px rgba(180,160,255,.4); }
-    #nome-box svg { width: 18px; height: 18px; color: var(--txt-muted); flex-shrink: 0; }
-    #in-nome { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; -webkit-appearance: none; appearance: none; }
-    #in-nome::placeholder { color: var(--txt-ph); opacity: 1; }
     #toast {
       position: absolute; top: 12px; left: 50%; z-index: 20; transform: translate(-50%, -12px); opacity: 0; pointer-events: none;
-      max-width: 310px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 290px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       background: rgba(10,10,14,.92); border: 1px solid var(--line-hi); color: #fff; transition: opacity .25s, transform .25s;
     }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -149,20 +247,20 @@
     /* =====================================================================
        BLOCO ESQUERDO: GAME (interno 380px escalado a 60.2% -> 229px)
        ===================================================================== */
-    #left-panel { position: absolute; top: 33px; left: 40px; width: 229px; height: 408px; pointer-events: none; }
-    #left-inner { width: 380px; transform: scale(.602); transform-origin: top left; position: absolute; top: 0; left: 0; }
-    #section-game { width: 380px; height: 677px; display: flex; flex-direction: column; pointer-events: auto; }
-    .game-body { position: relative; flex: 1; padding: 16px 20px 14px; display: flex; flex-direction: column; gap: 12px; }
+    #left-panel { position: absolute; top: 30px; left: 0; width: 272px; height: 473px; pointer-events: none; }
+    #left-inner { width: 340px; transform: scale(.8); transform-origin: top left; position: absolute; top: 0; left: 0; }
+    #section-game { width: 340px; height: 590px; display: flex; flex-direction: column; pointer-events: auto; }
+    .game-body { position: relative; flex: 1; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
 
     #stage {
-      position: relative; width: 340px; height: 528px; border-radius: 16px; overflow: hidden; cursor: pointer;
+      position: relative; width: 312px; height: 454px; border-radius: 16px; overflow: hidden; cursor: pointer;
       background:
         radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--dj) 22%, transparent), transparent 60%),
         linear-gradient(180deg, rgba(10,10,14,.92), rgba(3,3,5,.96));
       border: 1px solid var(--line); box-shadow: inset 0 0 0 1px rgba(255,255,255,.03), inset 0 -30px 60px -30px color-mix(in srgb, var(--dj) 40%, transparent);
       transition: background .4s;
     }
-    #game-canvas { position: absolute; inset: 0; width: 340px; height: 528px; display: block; }
+    #game-canvas { position: absolute; inset: 0; width: 312px; height: 454px; display: block; }
 
     /* telas sobre o canvas */
     .screen {
@@ -176,16 +274,16 @@
 
     /* seleção de DJ */
     #scr-select { justify-content: flex-start; padding: 12px 14px 12px; gap: 9px; }
-    #scr-select h3 { font-size: 17px; color: var(--txt-soft); font-weight: 800; }
-    #dj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+    #scr-select h3 { font-size: 20px; color: #fff; font-weight: 800; }
+    #dj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
     #dj-grid .dj:nth-child(10) { grid-column: 2; }
     .dj {
-      position: relative; height: 98px; border-radius: 14px; padding: 3px 4px 6px; border: 1px solid var(--line);
+      position: relative; height: 92px; border-radius: 13px; padding: 3px 4px 6px; border: 1px solid var(--line);
       background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; color: #fff;
       transition: transform .15s ease, border-color .15s, box-shadow .2s, background .2s;
     }
-    .dj img { width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); transition: transform .2s ease; }
+    .dj img { width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.6)); transition: transform .2s ease; }
     .dj b { font-size: 13px; font-weight: 800; line-height: 1; color: var(--c); text-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent); }
     .dj small { font-size: 9.5px; font-weight: 600; color: var(--txt-muted); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .dj:hover { border-color: var(--c); box-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent), var(--shadow-card); transform: translateY(-2px); }
@@ -196,7 +294,7 @@
     /* pronto / fim */
     #scr-ready .tap { font-size: 16px; font-weight: 800; letter-spacing: .08em; color: #fff; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid var(--line-hi); animation: tapPulse 1.4s ease-in-out infinite; }
     @keyframes tapPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.06); opacity: .75; } }
-    #scr-ready { justify-content: flex-end; padding-bottom: 70px; }
+    #scr-ready { justify-content: flex-end; padding-bottom: 60px; }
     #scr-ready p { font-size: 13px; color: var(--txt-muted); }
 
     #scr-over h3 { font-size: 30px; }
@@ -240,7 +338,8 @@
     #right-panel { position: absolute; top: 30px; right: 0; width: 272px; height: 473px; pointer-events: none; }
     #right-inner { width: 340px; transform: scale(.8); transform-origin: top left; position: absolute; top: 0; left: 0; }
     #section-rank { width: 340px; height: 590px; display: flex; flex-direction: column; pointer-events: auto; }
-    #section-rank .panel-head { padding: 14px 18px; }
+    #section-rank .panel-head, #section-game .panel-head { padding: 14px 18px; }
+    #section-game .panel-head h2 { font-size: 20px; }
     #section-rank .panel-head h2 { font-size: 20px; }
     #section-rank .panel-head h2 svg { width: 26px; height: 26px; }
     #rank-list {
@@ -304,16 +403,105 @@
       <!-- ================= BLOCO ESQUERDO: GAME ================= -->
       <aside id="left-panel">
         <div id="left-inner">
-          <!-- cartão inicial: só o botão JOGAR -->
+          <!-- cartão inicial: login (nome + senha de 4 dígitos) e JOGAR -->
           <section id="launcher" class="panel prism sheen">
             <div id="la-faces"></div>
             <h2>Flappy <span class="brand-prism">DJ</span></h2>
             <p>Voe com o seu locutor favorito!</p>
-            <button type="button" id="btn-play" onclick="App.openGame()">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>
-              JOGAR
-            </button>
-            <div id="la-record"></div>
+
+            <form id="la-login" autocomplete="off" onsubmit="event.preventDefault(); App.entrar();">
+              <label class="la-field" id="f-nome">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <input id="in-nome" type="text" maxlength="16" placeholder="Seu nome" spellcheck="false" autocomplete="off">
+              </label>
+              <div class="la-field" id="f-pin">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span>Senha</span>
+                <div class="pin" id="pin">
+                  <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 1">
+                  <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+                  <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+                  <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+                </div>
+              </div>
+              <button type="submit" class="play-btn" id="btn-entrar">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>
+                <span>JOGAR</span>
+              </button>
+              <small class="la-hint">Primeira vez? Escolha um nome e uma senha de 4 dígitos para criar sua conta.</small>
+            </form>
+
+            <div id="la-user" class="hidden">
+              <div class="la-hello">
+                <span class="av" id="la-av"></span>
+                <div><span>Olá,</span><b id="la-nome"></b><small id="la-best"></small></div>
+              </div>
+              <button type="button" class="play-btn" onclick="App.openGame()">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>
+                JOGAR
+              </button>
+              <button type="button" class="la-sair" onclick="App.sair()">Não é você? Sair</button>
+            </div>
+
+            <div id="la-msg"></div>
+            <div id="la-foot">
+              <div id="la-record"></div>
+              <button type="button" class="admin-link" onclick="App.abrirAdmin()">admin</button>
+            </div>
+          </section>
+
+          <!-- painel admin -->
+          <section id="section-admin" class="panel prism sheen">
+            <div class="panel-head">
+              <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Admin</h2>
+              <div class="head-right">
+                <button type="button" class="adm-cancel hidden" id="adm-sair" onclick="App.adminSair()" style="height:32px">Sair</button>
+                <button type="button" id="btn-close-adm" class="x-btn" title="Fechar" onclick="App.fecharAdmin()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              </div>
+            </div>
+            <div class="adm-body">
+              <form id="adm-login" autocomplete="off" onsubmit="event.preventDefault(); App.adminEntrar();">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <h3>Painel do admin</h3>
+                <p>Acesso restrito</p>
+                <label class="la-field">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3m-3 3l3 3m-6 0l2 2"/></svg>
+                  <input id="adm-senha" type="password" maxlength="30" placeholder="Senha do admin" autocomplete="off">
+                </label>
+                <button type="submit" class="play-btn" id="adm-btn-entrar" style="height:54px;font-size:20px;animation:none"><span>ENTRAR</span></button>
+                <div id="adm-login-msg"></div>
+              </form>
+
+              <div id="adm-dash" class="hidden">
+                <div class="adm-stats">
+                  <div><b id="st-contas">0</b><small>Contas</small></div>
+                  <div><b id="st-ranking">0</b><small>No ranking</small></div>
+                  <div><b id="st-partidas">0</b><small>Partidas</small></div>
+                  <div><b id="st-hoje">0</b><small>Hoje</small></div>
+                </div>
+                <label class="la-field adm-busca">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                  <input id="adm-busca" type="text" placeholder="Buscar jogador" autocomplete="off" spellcheck="false">
+                </label>
+                <div id="adm-lista"></div>
+                <div id="adm-trocar" class="hidden">
+                  <label class="la-field"><input class="adm-in" id="adm-atual" type="password" placeholder="Senha atual"></label>
+                  <label class="la-field"><input class="adm-in" id="adm-nova" type="password" placeholder="Nova senha (mín. 6)"></label>
+                  <div class="row"><button type="button" class="adm-ok" style="flex:1" onclick="App.adminTrocarSenha()">Salvar senha</button><button type="button" class="adm-cancel" onclick="App.adminTrocarAbrir(false)">Cancelar</button></div>
+                </div>
+                <div class="adm-acoes">
+                  <button type="button" class="adm-danger" id="adm-reset">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.8L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Resetar ranking</span>
+                  </button>
+                  <button type="button" class="adm-ghost" onclick="App.adminTrocarAbrir(true)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3m-3 3l3 3m-6 0l2 2"/></svg>
+                    Trocar senha
+                  </button>
+                </div>
+                <div id="adm-msg"></div>
+              </div>
+            </div>
           </section>
 
           <section id="section-game" class="panel prism sheen">
@@ -331,10 +519,6 @@
 
                 <!-- escolha do DJ -->
                 <div class="screen dim" id="scr-select">
-                  <div id="nome-box">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                    <input id="in-nome" type="text" maxlength="16" placeholder="Seu nome no ranking" spellcheck="false" autocomplete="off">
-                  </div>
                   <h3>Escolha seu DJ</h3>
                   <div id="dj-grid"></div>
                 </div>
@@ -369,7 +553,7 @@
                 <span class="best-chip" id="cur-best" title="Seu recorde"></span>
                 <button type="button" id="btn-change" onclick="App.showSelect()">
                   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/></svg>
-                  Trocar DJ
+                  Trocar
                 </button>
               </div>
             </div>
@@ -405,8 +589,8 @@
       "anon" ou "publishable". NUNCA use a chave service_role / secret aqui.)
      ======================================================================= */
   const CONFIG = {
-    supabaseUrl: 'https://wwkwijqqfobwirklrymv.supabase.co',
-    supabaseKey: 'sb_publishable_-Ig8mskzQ9VA5erLITjNKw_M9OSpd0k',
+    supabaseUrl: 'https://SEU-PROJETO.supabase.co',
+    supabaseKey: 'COLE_AQUI_SUA_CHAVE_PUBLICA',
   };
 
   /* =======================================================================
@@ -447,7 +631,7 @@
      O RANKING fica no Supabase (tabela fd_ranking), em tempo real.
      ======================================================================= */
   const Store = {
-    NOME: 'flappydj-nome', DJ: 'flappydj-dj',
+    NOME: 'flappydj-nome', DJ: 'flappydj-dj', TOKEN: 'flappydj-token',
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   };
@@ -464,8 +648,9 @@
     let sb = null;           // cliente Supabase
     let online = false;      // realtime conectado
     let erroConfig = null;
-    let nome = (Store.get(Store.NOME) || '').trim();   // nome usado no ranking
-    let me = nome ? nome.toLowerCase() : null;
+    let token = Store.get(Store.TOKEN) || null;      // sessão da conta (vem do Supabase)
+    let nome = '';                                    // nome da conta logada
+    let me = null;                                    // nome em minúsculas
     let djAtual = djById(Store.get(Store.DJ));
     let gameOpen = false;
 
@@ -489,7 +674,6 @@
       ['select', 'ready', 'over'].forEach(k => $('scr-' + k).classList.toggle('hidden', k !== s));
       if (s === 'select') {
         Game.stop(); markSelected();
-        $('in-nome').value = nome;
         $('game-badge').textContent = 'Escolha seu DJ';
       }
       if (s === 'ready') { Game.prepare(); prepararPartida(); }
@@ -501,7 +685,6 @@
            <img src="${IMGS[d.id]}" alt="DJ ${esc(d.nome)}"><b>${esc(d.nome)}</b><small>${esc(d.prog)}</small>
          </button>`).join('');
       $('dj-grid').querySelectorAll('.dj').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); selectDj(b.dataset.id); }));
-      $('in-nome').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); if (djAtual) selectDj(djAtual.id); else e.target.blur(); } });
     }
     function markSelected() {
       $('dj-grid').querySelectorAll('.dj').forEach(b => b.classList.toggle('sel', !!djAtual && b.dataset.id === djAtual.id));
@@ -510,7 +693,7 @@
       document.documentElement.style.setProperty('--dj', d ? d.cor : '#b38cff');
       const rec = me && users[me] ? users[me].best || 0 : 0;
       $('cur-dj').innerHTML = d
-        ? `<img src="${IMGS[d.id]}" alt=""><span>Com <b class="c">DJ ${esc(d.nome)}</b></span>`
+        ? `<img src="${IMGS[d.id]}" alt=""><span><b class="c">DJ ${esc(d.nome)}</b></span>`
         : `<span>Escolha um DJ para jogar</span>`;
       $('cur-best').innerHTML = `${trophy}${fmt(rec)}`;
       $('cur-best').classList.toggle('hidden', !d);
@@ -519,20 +702,10 @@
 
     /* Escolher DJ: confere o nome digitado e vai para a tela "pronto" */
     function selectDj(id) {
-      const d = djById(id); if (!d) return;
-      const digitado = $('in-nome').value.trim().replace(/\s+/g, ' ');
-      if (!NOME_RE.test(digitado)) {
-        const box = $('nome-box');
-        box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-        $('in-nome').focus();
-        return msg('Digite seu nome (2 a 16 letras) para o ranking', 'err');
-      }
-      nome = digitado; me = nome.toLowerCase();
-      Store.set(Store.NOME, nome);
+      const d = djById(id); if (!d || !me) return;
       djAtual = d; Store.set(Store.DJ, d.id);
       setCurDj(d); markSelected(); Game.setDj(d);
-      $('in-nome').blur();
-      renderRanking(true);
+      renderLauncher();
       msg('Bora voar com DJ ' + d.nome + '!', 'ok');
       showScreen('ready');
     }
@@ -541,11 +714,11 @@
     // Ao entrar em "Clique para voar", o servidor anota a hora de início.
     let partidaPendente = null;   // { nome, dj, promessa }
     function prepararPartida() {
-      if (!sb || !nome || !djAtual) return;
-      if (partidaPendente && partidaPendente.nome === nome && partidaPendente.dj === djAtual.id) return;  // reaproveita
-      const pedido = { nome, dj: djAtual.id };
+      if (!sb || !token || !djAtual) return;
+      if (partidaPendente && partidaPendente.token === token && partidaPendente.dj === djAtual.id) return;  // reaproveita
+      const pedido = { token, dj: djAtual.id };
       const tentar = async (n) => {
-        const r = await rpc('fd_iniciar', { p_nome: pedido.nome, p_dj: pedido.dj });
+        const r = await rpc('fd_iniciar', { p_token: pedido.token, p_dj: pedido.dj });
         if (!r.ok && r.erro === 'MUITO_RAPIDO' && n < 3) { await new Promise(ok => setTimeout(ok, 1100)); return tentar(n + 1); }
         return r;
       };
@@ -558,8 +731,18 @@
       TEMPO_INCOMPATIVEL: 'Pontuação não aceita pelo servidor',
       PARTIDA_JA_ENVIADA: 'Esta partida já foi enviada',
       MUITO_RAPIDO: 'Calma! Tente de novo em instantes',
-      NOME_INVALIDO: 'Nome inválido para o ranking',
+      NOME_INVALIDO: 'Nome: 2 a 16 caracteres (letras, números, espaço, _ . -)',
+      PIN_INVALIDO: 'A senha precisa ter exatamente 4 dígitos',
+      SENHA_INCORRETA: 'Senha incorreta',
+      TENTE_NOVAMENTE: 'Tente novamente',
+      SESSAO_INVALIDA: 'Sua sessão expirou. Entre de novo.',
     };
+    function textoErro(d) {
+      if (!d) return ERROS.SEM_CONEXAO;
+      if (d.erro === 'BLOQUEADO') return 'Muitas tentativas erradas. Tente de novo em ' + d.minutos + ' min.';
+      if (d.erro === 'SENHA_INCORRETA' && d.restantes) return 'Senha incorreta (' + d.restantes + (d.restantes === 1 ? ' tentativa restante)' : ' tentativas restantes)');
+      return ERROS[d.erro] || ERROS.SEM_CONEXAO;
+    }
 
     /* ---------- fim de partida ---------- */
     async function onGameOver(pontos) {
@@ -588,7 +771,8 @@
         setCurDj(djAtual); renderRanking(true, r.recorde); renderLauncher();
       } catch (e) {
         console.error(e);
-        $('over-pos').textContent = (e && ERROS[e.erro]) || 'Sem conexão: esta partida não foi salva';
+        $('over-pos').textContent = textoErro(e && e.erro ? e : null);
+        if (e && e.erro === 'SESSAO_INVALIDA') setTimeout(() => sair(true), 1500);
       }
     }
 
@@ -622,7 +806,8 @@
               msg(p.new.nome + ' fez ' + p.new.best + ' pontos!', 'ok');
           }
           clearTimeout(rankTimer);
-          rankTimer = setTimeout(() => { renderRanking(); renderLauncher(); setCurDj(djAtual); }, 120);
+          rankTimer = setTimeout(() => { renderRanking(); renderLauncher(); setCurDj(djAtual);
+            if (admTok && document.body.classList.contains('admin-open') && !$('adm-dash').classList.contains('hidden') && !document.querySelector('.adm-edit')) carregarAdmin(); }, 300);
         })
         .subscribe((status) => {
           online = status === 'SUBSCRIBED';
@@ -679,7 +864,18 @@
       $('la-faces').innerHTML = pick.map((d, i) =>
         `<img src="${IMGS[d.id]}" alt="DJ ${esc(d.nome)}" style="left:${i * 54}px; z-index:${i === 2 ? 5 : 5 - Math.abs(2 - i)}; --r:${rot[i]}deg; animation-delay:${i * .35}s; ${i === 2 ? 'top:-4px; width:92px; height:92px; left:104px;' : ''}">`).join('');
     }
+    function laMsg(text, type) {
+      const el = $('la-msg'); el.textContent = text || ''; el.className = type || '';
+    }
     function renderLauncher() {
+      const logado = !!me;
+      $('la-login').classList.toggle('hidden', logado);
+      $('la-user').classList.toggle('hidden', !logado);
+      if (logado) {
+        $('la-nome').textContent = nome;
+        $('la-av').innerHTML = djAtual ? `<img src="${IMGS[djAtual.id]}" alt="">` : esc(nome.charAt(0).toUpperCase());
+        $('la-best').innerHTML = `${trophy}Recorde: ${fmt(users[me] ? users[me].best : 0)}`;
+      }
       const top = ranked()[0];
       if (erroConfig) { $('la-record').innerHTML = `${trophy}<span>Ranking offline</span>`; return; }
       $('la-record').innerHTML = top
@@ -687,14 +883,285 @@
         : `${trophy}<span>Seja o primeiro do ranking!</span>`;
     }
 
+    /* ---------- login: nome + senha de 4 dígitos ---------- */
+    const pinInputs = () => Array.from($('pin').querySelectorAll('input'));
+    function setupLogin() {
+      const ins = pinInputs();
+      ins.forEach((inp, i) => {
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/\D/g, '').slice(-1);
+          if (inp.value && i < 3) ins[i + 1].focus();
+          if (inp.value && i === 3) $('btn-entrar').focus();
+        });
+        inp.addEventListener('keydown', (e) => {
+          e.stopPropagation();
+          if (e.key === 'Backspace' && !inp.value && i > 0) { ins[i - 1].focus(); ins[i - 1].value = ''; e.preventDefault(); }
+          if (e.key === 'Enter') { e.preventDefault(); entrar(); }
+        });
+        inp.addEventListener('paste', (e) => {
+          const t = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+          if (!t) return; e.preventDefault();
+          t.split('').forEach((d, k) => { if (ins[k]) ins[k].value = d; });
+          ins[Math.min(t.length, 3)].focus();
+        });
+      });
+      $('in-nome').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); ins[0].focus(); } });
+      $('in-nome').value = Store.get(Store.NOME) || '';
+    }
+    function sacudir(id) { const el = $(id); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+    let entrando = false;
+    async function entrar() {
+      if (entrando) return;
+      if (!sb) { laMsg(erroConfig || 'Ranking offline.', 'err'); return; }
+      const n = $('in-nome').value.trim().replace(/\s+/g, ' ');
+      const pin = pinInputs().map(i => i.value).join('');
+      if (!NOME_RE.test(n)) { sacudir('f-nome'); $('in-nome').focus(); return laMsg(ERROS.NOME_INVALIDO, 'err'); }
+      if (!/^\d{4}$/.test(pin)) { sacudir('f-pin'); pinInputs().find(i => !i.value)?.focus(); return laMsg(ERROS.PIN_INVALIDO, 'err'); }
+
+      entrando = true; $('btn-entrar').disabled = true; $('btn-entrar').querySelector('span').textContent = 'ENTRANDO...';
+      try {
+        const d = await rpc('fd_entrar', { p_nome: n, p_pin: pin });
+        if (!d.ok) {
+          pinInputs().forEach(i => i.value = ''); pinInputs()[0].focus(); sacudir('f-pin');
+          return laMsg(textoErro(d), 'err');
+        }
+        token = d.token; Store.set(Store.TOKEN, token); Store.set(Store.NOME, d.nome);
+        nome = d.nome; me = nome.toLowerCase(); partidaPendente = null;
+        if (d.best || d.partidas) users[me] = Object.assign(users[me] || { bestDj: null, bestEm: 0 }, { nome, best: d.best, partidas: d.partidas });
+        pinInputs().forEach(i => i.value = '');
+        document.activeElement && document.activeElement.blur();
+        renderLauncher(); renderRanking(true); setCurDj(djAtual);
+        laMsg(d.criado ? 'Conta criada! Bem-vindo, ' + nome + '!' : 'Bem-vindo de volta, ' + nome + '!', 'ok');
+        openGame();
+        msg(d.criado ? 'Conta criada! Boa sorte, ' + nome + '!' : 'Bem-vindo de volta, ' + nome + '!', 'ok');
+      } catch (err) {
+        console.error(err); laMsg(ERROS.SEM_CONEXAO.replace(': esta partida não foi salva', '. Tente de novo.'), 'err');
+      } finally {
+        entrando = false; $('btn-entrar').disabled = false; $('btn-entrar').querySelector('span').textContent = 'JOGAR';
+      }
+    }
+
+    function sair(expirou) {
+      closeGame();
+      token = null; nome = ''; me = null; partidaPendente = null;
+      try { localStorage.removeItem(Store.TOKEN); } catch (e) {}
+      renderLauncher(); renderRanking(); setCurDj(djAtual);
+      laMsg(expirou ? ERROS.SESSAO_INVALIDA : 'Você saiu. Até a próxima!', expirou ? 'err' : 'ok');
+    }
+
+    async function conferirSessao() {
+      if (!token) return;
+      try {
+        const d = await rpc('fd_sessao', { p_token: token });
+        if (d.ok) { nome = d.nome; me = nome.toLowerCase(); }
+        else { token = null; try { localStorage.removeItem(Store.TOKEN); } catch (e) {} }
+      } catch (e) { console.error(e); }
+      renderLauncher(); renderRanking(true); setCurDj(djAtual);
+    }
+
+    /* =====================================================================
+       PAINEL ADMIN (a senha é conferida no Supabase, não aqui)
+       ===================================================================== */
+    const ADM_KEY = 'flappydj-admin';
+    let admTok = null; try { admTok = sessionStorage.getItem(ADM_KEY); } catch (e) {}
+    let admLista = [];
+    const ADM_ERROS = {
+      ADMIN_SESSAO: 'Sessão do admin expirou. Entre de novo.',
+      SENHA_ATUAL_INCORRETA: 'Senha atual incorreta',
+      SENHA_NOVA_CURTA: 'A nova senha precisa ter pelo menos 6 caracteres',
+      PIN_INVALIDO: 'A senha do jogador precisa ter 4 dígitos',
+      PONTOS_INVALIDOS: 'Recorde inválido (0 a 9999)',
+      JOGADOR_NAO_EXISTE: 'Jogador não encontrado',
+    };
+    const admErro = (d) => d && d.erro === 'BLOQUEADO' ? 'Muitas tentativas. Tente em ' + d.minutos + ' min.'
+      : d && d.erro === 'SENHA_INCORRETA' ? 'Senha incorreta' + (d.restantes ? ' (' + d.restantes + ' tentativas restantes)' : '')
+      : (d && ADM_ERROS[d.erro]) || 'Sem conexão. Tente de novo.';
+    function admMsg(text, type, el) { const m = $(el || 'adm-msg'); m.textContent = text || ''; m.className = type || ''; }
+    function salvarAdm() { try { admTok ? sessionStorage.setItem(ADM_KEY, admTok) : sessionStorage.removeItem(ADM_KEY); } catch (e) {} }
+    function admView(v) {
+      $('adm-login').classList.toggle('hidden', v !== 'login');
+      $('adm-dash').classList.toggle('hidden', v !== 'dash');
+      $('adm-sair').classList.toggle('hidden', v !== 'dash');
+      if (v === 'login') { $('adm-senha').value = ''; setTimeout(() => $('adm-senha').focus(), 50); }
+    }
+
+    function abrirAdmin() {
+      closeGame();
+      document.body.classList.add('admin-open');
+      renderRanking();
+      admMsg(''); admMsg('', '', 'adm-login-msg');
+      if (!sb) { admView('login'); return admMsg(erroConfig || 'Ranking offline.', 'err', 'adm-login-msg'); }
+      if (admTok) carregarAdmin(); else admView('login');
+    }
+    function fecharAdmin() { document.body.classList.remove('admin-open'); renderLauncher(); }
+
+    let admEntrando = false;
+    async function adminEntrar() {
+      if (!sb || admEntrando) return;
+      const senha = $('adm-senha').value;
+      if (!senha) return admMsg('Digite a senha', 'err', 'adm-login-msg');
+      admEntrando = true; $('adm-btn-entrar').disabled = true;
+      try {
+        const d = await rpc('fd_admin_entrar', { p_senha: senha });
+        if (!d.ok) { $('adm-senha').value = ''; return admMsg(admErro(d), 'err', 'adm-login-msg'); }
+        admTok = d.token; salvarAdm();
+        admMsg('', '', 'adm-login-msg');
+        await carregarAdmin();
+        admMsg('Bem-vindo ao painel!', 'ok');
+      } catch (e) { console.error(e); admMsg(admErro(null), 'err', 'adm-login-msg'); }
+      finally { admEntrando = false; $('adm-btn-entrar').disabled = false; }
+    }
+
+    async function adminSair() {
+      const t = admTok; admTok = null; salvarAdm();
+      admView('login');
+      if (t && sb) { try { await rpc('fd_admin_sair', { p_token: t }); } catch (e) {} }
+    }
+
+    async function carregarAdmin() {
+      try {
+        const r = await rpc('fd_admin_listar', { p_token: admTok });
+        if (!r.ok) { admTok = null; salvarAdm(); admView('login'); return admMsg(admErro(r), 'err', 'adm-login-msg'); }
+        admLista = r.jogadores || [];
+        $('st-contas').textContent = fmt(r.stats.contas);
+        $('st-ranking').textContent = fmt(r.stats.no_ranking);
+        $('st-partidas').textContent = fmt(r.stats.partidas);
+        $('st-hoje').textContent = fmt(r.stats.partidas_hoje);
+        admView('dash');
+        renderAdmLista();
+      } catch (e) { console.error(e); admMsg(admErro(null), 'err'); }
+    }
+
+    const IC = {
+      recorde: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',
+      senha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3m-3 3l3 3m-6 0l2 2"/></svg>',
+      desbloquear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.5-2"/></svg>',
+      zerar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.8L3 8"/><path d="M3 3v5h5"/></svg>',
+      remover: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14"/></svg>',
+    };
+    function renderAdmLista() {
+      const q = $('adm-busca').value.trim().toLowerCase();
+      const lista = admLista.filter(j => !q || j.nome_key.includes(q));
+      const box = $('adm-lista');
+      if (!lista.length) { box.innerHTML = `<div class="adm-vazio">${admLista.length ? 'Nenhum jogador com esse nome.' : 'Nenhuma conta criada ainda.'}</div>`; return; }
+      box.innerHTML = lista.map(j => {
+        const d = djById(j.best_dj);
+        const desde = j.criado_em ? new Date(j.criado_em).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) : '';
+        return `<div class="adm-row" data-k="${esc(j.nome_key)}">
+          <div class="adm-top">
+            <span class="av">${d ? `<img src="${IMGS[d.id]}" alt="">` : esc(j.nome.charAt(0).toUpperCase())}</span>
+            <div class="adm-info"><b>${esc(j.nome)}</b>
+              <small>${j.bloqueado ? '<span class="tag-lock">TRAVADA</span> ' : ''}Recorde <em>${fmt(j.best)}</em> · ${fmt(j.partidas)} partidas · desde ${desde}</small></div>
+            <div class="adm-btns">
+              <button type="button" class="adm-ic" data-a="recorde" title="Corrigir recorde">${IC.recorde}</button>
+              <button type="button" class="adm-ic" data-a="senha" title="Nova senha de 4 dígitos">${IC.senha}</button>
+              ${j.bloqueado ? `<button type="button" class="adm-ic" data-a="desbloquear" title="Desbloquear conta">${IC.desbloquear}</button>` : ''}
+              <button type="button" class="adm-ic" data-a="zerar" data-confirm title="Zerar recorde (clique 2x)">${IC.zerar}</button>
+              <button type="button" class="adm-ic danger" data-a="remover" data-confirm title="Remover jogador (clique 2x)">${IC.remover}</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    /* confirmação em 2 cliques (sem janelas do navegador) */
+    function confirmar(btn) {
+      if (btn.classList.contains('confirm')) { clearTimeout(btn._t); btn.classList.remove('confirm'); if (btn._html != null) btn.innerHTML = btn._html; return true; }
+      btn._html = btn.innerHTML; btn.classList.add('confirm');
+      if (btn.classList.contains('adm-ic')) btn.textContent = 'OK?';
+      else btn.querySelector('span').textContent = 'Clique de novo para confirmar';
+      btn._t = setTimeout(() => { btn.classList.remove('confirm'); btn.innerHTML = btn._html; }, 3000);
+      return false;
+    }
+
+    function abrirEdicao(row, tipo) {
+      row.querySelectorAll('.adm-edit').forEach(e => e.remove());
+      const k = row.dataset.k, j = admLista.find(x => x.nome_key === k);
+      const ed = document.createElement('div');
+      ed.className = 'adm-edit';
+      ed.innerHTML = tipo === 'senha'
+        ? `<label class="la-field" style="flex:1">${IC.senha}<input class="adm-in" inputmode="numeric" maxlength="4" placeholder="Nova senha (4 dígitos)"></label>`
+        : `<label class="la-field" style="flex:1">${IC.recorde}<input class="adm-in" inputmode="numeric" maxlength="4" placeholder="Novo recorde" value="${j ? j.best : 0}"></label>`;
+      ed.innerHTML += `<button type="button" class="adm-ok">Salvar</button><button type="button" class="adm-cancel">✕</button>`;
+      row.appendChild(ed);
+      const inp = ed.querySelector('input');
+      inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, ''); });
+      inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') ed.querySelector('.adm-ok').click(); if (e.key === 'Escape') ed.remove(); });
+      ed.querySelector('.adm-cancel').onclick = () => ed.remove();
+      ed.querySelector('.adm-ok').onclick = () => {
+        if (tipo === 'senha') { if (!/^\d{4}$/.test(inp.value)) return admMsg(ADM_ERROS.PIN_INVALIDO, 'err'); admAcao('senha', k, inp.value); }
+        else { if (inp.value === '') return admMsg(ADM_ERROS.PONTOS_INVALIDOS, 'err'); admAcao('recorde', k, parseInt(inp.value, 10)); }
+      };
+      inp.focus(); inp.select();
+    }
+
+    async function admAcao(acao, k, extra) {
+      const j = admLista.find(x => x.nome_key === k), nomeJ = j ? j.nome : k;
+      const chamadas = {
+        remover:     ['fd_admin_remover',         { p_token: admTok, p_nome_key: k },                 nomeJ + ' foi removido'],
+        zerar:       ['fd_admin_zerar_recorde',   { p_token: admTok, p_nome_key: k },                 'Recorde de ' + nomeJ + ' zerado'],
+        desbloquear: ['fd_admin_desbloquear',     { p_token: admTok, p_nome_key: k },                 nomeJ + ' foi desbloqueado'],
+        senha:       ['fd_admin_nova_senha',      { p_token: admTok, p_nome_key: k, p_pin: extra },   'Nova senha de ' + nomeJ + ': ' + extra],
+        recorde:     ['fd_admin_definir_recorde', { p_token: admTok, p_nome_key: k, p_best: extra },  'Recorde de ' + nomeJ + ' agora é ' + extra],
+      };
+      const [fn, args, okTxt] = chamadas[acao];
+      try {
+        const r = await rpc(fn, args);
+        if (!r.ok) { if (r.erro === 'ADMIN_SESSAO') { admTok = null; salvarAdm(); admView('login'); return admMsg(admErro(r), 'err', 'adm-login-msg'); } return admMsg(admErro(r), 'err'); }
+        admMsg(okTxt, 'ok');
+        if (k === me && (acao === 'remover' || acao === 'senha')) sair(true);   // a conta deste navegador foi alterada
+        if (acao === 'remover') { delete users[k]; renderRanking(); renderLauncher(); }
+        await carregarAdmin();
+      } catch (e) { console.error(e); admMsg(admErro(null), 'err'); }
+    }
+
+    async function resetarRanking() {
+      try {
+        const r = await rpc('fd_admin_resetar_ranking', { p_token: admTok });
+        if (!r.ok) return admMsg(admErro(r), 'err');
+        users = {}; renderRanking(); renderLauncher(); setCurDj(djAtual);
+        admMsg('Ranking resetado! ' + r.removidos + (r.removidos === 1 ? ' recorde apagado.' : ' recordes apagados.'), 'ok');
+        await carregarAdmin();
+      } catch (e) { console.error(e); admMsg(admErro(null), 'err'); }
+    }
+
+    function adminTrocarAbrir(abrir) {
+      $('adm-trocar').classList.toggle('hidden', !abrir);
+      $('adm-atual').value = ''; $('adm-nova').value = '';
+      if (abrir) $('adm-atual').focus();
+    }
+    async function adminTrocarSenha() {
+      try {
+        const r = await rpc('fd_admin_trocar_senha', { p_token: admTok, p_atual: $('adm-atual').value, p_nova: $('adm-nova').value });
+        if (!r.ok) return admMsg(admErro(r), 'err');
+        adminTrocarAbrir(false); admMsg('Senha do admin alterada!', 'ok');
+      } catch (e) { console.error(e); admMsg(admErro(null), 'err'); }
+    }
+
+    function setupAdmin() {
+      $('adm-busca').addEventListener('input', renderAdmLista);
+      ['adm-senha', 'adm-busca', 'adm-atual', 'adm-nova'].forEach(id => $(id).addEventListener('keydown', e => e.stopPropagation()));
+      $('adm-lista').addEventListener('click', (e) => {
+        const btn = e.target.closest('.adm-ic'); if (!btn) return;
+        const row = btn.closest('.adm-row'), a = btn.dataset.a;
+        if (a === 'senha' || a === 'recorde') return abrirEdicao(row, a);
+        if (btn.hasAttribute('data-confirm') && !confirmar(btn)) return;
+        admAcao(a, row.dataset.k);
+      });
+      $('adm-reset').addEventListener('click', (e) => { if (confirmar(e.currentTarget)) resetarRanking(); });
+    }
+
     /* ---------- abrir / fechar o game ---------- */
     function openGame() {
-      if (gameOpen) return;
+      if (gameOpen || !me) return;
+      document.body.classList.remove('admin-open');
       gameOpen = true;
       document.body.classList.add('game-open');
       Game.resize();
       renderRanking(true);
-      if (djAtual && nome) { setCurDj(djAtual); Game.setDj(djAtual); showScreen('ready'); }
+      laMsg('');
+      if (djAtual) { setCurDj(djAtual); Game.setDj(djAtual); showScreen('ready'); }
       else showScreen('select');
     }
     function closeGame() {
@@ -710,7 +1177,7 @@
        MOTOR DO FLAPPY
        ===================================================================== */
     const Game = (function () {
-      const W = 340, H = 528, CHAO = H - 34;
+      const W = 312, H = 454, CHAO = H - 34;
       const cv = $('game-canvas'), ctx = cv.getContext('2d');
       let dj = null, estado = 'parado';   // parado | pronto | jogando | morrendo
       let y, vy, rot, pipes, pontos, vel, dist, raf = null, last = 0, t = 0, shake = 0;
@@ -917,7 +1384,7 @@
 
     /* ---------- inicialização ---------- */
     function init() {
-      buildDjGrid(); setupControls();
+      buildDjGrid(); setupControls(); setupLogin(); setupAdmin();
       document.addEventListener('contextmenu', (e) => e.preventDefault());
       if (djAtual) Game.setDj(djAtual);
       setCurDj(djAtual);
@@ -925,14 +1392,15 @@
 
       if (!window.supabase || !window.supabase.createClient) erroConfig = 'Não foi possível carregar o Supabase.';
       else if (/SEU-PROJETO|COLE_AQUI/.test(CONFIG.supabaseUrl + CONFIG.supabaseKey)) erroConfig = 'Preencha supabaseUrl e supabaseKey no CONFIG.';
-      if (erroConfig) { console.warn(erroConfig); renderRanking(); renderLauncher(); return; }
+      if (erroConfig) { console.warn(erroConfig); renderRanking(); renderLauncher(); laMsg(erroConfig, 'err'); $('btn-entrar').disabled = true; return; }
 
       sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, { auth: { persistSession: false } });
+      conferirSessao();
       carregarRanking();
       conectarRealtime();
     }
 
-    return { init, openGame, closeGame, restart, showSelect };
+    return { init, entrar, sair, openGame, closeGame, restart, showSelect, abrirAdmin, fecharAdmin, adminEntrar, adminSair, adminTrocarAbrir, adminTrocarSenha };
   })();
 
   App.init();
